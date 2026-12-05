@@ -1,5 +1,5 @@
 /* Service worker: offline-first app shell, refreshed in the background. Bump VERSION on each release. */
-const VERSION = "ab100-study-sw-v2";
+const VERSION = "ab100-study-sw-v3";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "data.js", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
 

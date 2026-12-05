@@ -2,31 +2,28 @@
 window.AB100_DATA = {
  "meta": {
   "title": "AB-100 Study",
-  "examDate": "2026-12-28",
-  "examLabel": "Mon 28 Dec 2026",
-  "fallbackDates": [
-   "2026-12-29",
-   "2026-12-30"
-  ],
+  "examDate": "2027-01-02",
+  "examLabel": "Sat 2 Jan 2027",
+  "fallbackDates": [],
   "planStart": "2026-12-06",
-  "planEnd": "2026-12-30",
+  "planEnd": "2027-01-02",
   "voucherNotes": [
-   "Check your Microsoft exam voucher with your certifications team or on the Microsoft Learn credentials dashboard, then book for Mon 28 Dec. That day is the UK substitute Boxing Day bank holiday, so book early or use online proctoring, at a time outside 18:00 to 21:00. A Microsoft exam voucher must be used to sit the exam before that voucher expires; Pearson VUE says the expiry cannot be extended.",
+   "Check your Microsoft exam voucher with your certifications team or on the Microsoft Learn credentials dashboard, then book for Sat 2 Jan 2027. Check that the voucher's expiry date covers 2 January, because Pearson VUE will not extend it. 1 January is a UK bank holiday. Book a time outside 18:00 to 21:00.",
    "Uplearn practice access ends 12 Dec, with 9 attempts left. Your Microsoft exam voucher is separate."
   ],
-  "dayHint": "Weekdays are 30 minutes in two short 15-minute slots. Thursday is your commute day, so its first slot is Commute (listen/read). Weekends are about 3 hours in 45-minute blocks, with a 90-minute block for each Exam-mode test. Skip a slot without guilt and do the next unit. On the commute, use the phone's built-in read-aloud, such as Spoken Content or Safari Reader on iPhone, or Select to Speak on Android.",
+  "dayHint": "Until 24 Dec, weekdays are 30 minutes in two short 15-minute slots. Thursday is your commute day, so its first slot is Commute (listen/read). Weekends are about 3 hours in 45-minute blocks, with a 90-minute block for each Exam-mode test or the first Microsoft practice assessment. From 28 Dec to 1 Jan you are off work and can use up to 4 hours a day in 45 to 60 minute blocks; 1 Jan is a bank holiday and is kept lighter. The exam is Sat 2 Jan. Skip a slot without guilt and do the next unit. On the commute, use the phone's built-in read-aloud, such as Spoken Content or Safari Reader on iPhone, or Select to Speak on Android.",
   "glance": [
-   "Target exam: Mon 28 Dec 2026, with Tue 29 or Wed 30 Dec as fallbacks. Microsoft Credentials support confirmed in writing that the qualifying prerequisite certification already held counts towards the Expert certification. The certification page lists a newer prerequisite exam, so keep the confirmation email.",
-   "Retake rule, from Microsoft Learn: wait 24 hours after a first fail, then 14 days between later attempts, up to five in 12 months. A retake on 29 or 30 Dec would probably be self-paid.",
+   "Target exam: Sat 2 Jan 2027. There is no fallback sitting after that date in this plan window. Microsoft Credentials support confirmed in writing that the qualifying prerequisite certification already held counts towards the Expert certification. The certification page lists a newer prerequisite exam, so keep the confirmation email.",
+   "Retake rule, from Microsoft Learn: wait 24 hours after a first fail, then 14 days between later attempts, up to five in 12 months. A retake after 2 Jan would be 24 hours or more later, and would probably be self-paid.",
    "Gate: 80 percent or more on a fresh first attempt of Microsoft's practice assessment, on 20 or 21 Dec. The assessment is shorter than the real exam and can be retaken without limit, but later scores do not count for the gate.",
-   "Library: 35 units. Plan 10, Design 12, Deploy 6, Tests 7. Design is 34 percent of the library, inside the 30 to 35 percent exam weight. CAF, WAF and Dynamics 365 Copilot sit early, in the first week after the baseline. Your commitment: 30 minutes on weekdays (Thursday is the commute day) and 3 hours on each weekend day, always in short slots."
+   "Library: 35 units. Plan 10, Design 12, Deploy 6, Tests 7. Design is 34 percent of the library, inside the 30 to 35 percent exam weight. CAF, WAF and Dynamics 365 Copilot sit early, in the first week after the baseline. Until 24 Dec: 30 minutes on weekdays (Thursday is the commute day) and 3 hours on each weekend day, always in short slots. From 28 Dec to 1 Jan you are off work and can use up to 4 hours a day; 1 Jan is a bank holiday and is kept lighter, about 2 to 3 hours."
   ],
   "howTo": [
    "Tap Start on the Today screen. You will see one unit at a time: the explainer, then the questions. Tap A, B or C, see if you were right and why, then go to the next question. At the end you get a score, then Mark done, Next or Back.",
-   "Weekdays: two 15-minute slots, 30 minutes in all. Thursday is your commute day: the first slot is a Listen/Read unit on the train, using the phone's built-in read-aloud. Weekends: about 3 hours in 45-minute blocks, plus one unbroken 90-minute block for each Exam-mode test. Nothing is scheduled from 18:00 to 21:00.",
+   "Until 24 Dec, weekdays are two 15-minute slots, 30 minutes in all. Thursday is your commute day: the first slot is a Listen/Read unit on the train, using the phone's built-in read-aloud. Weekends are about 3 hours in 45-minute blocks, plus one unbroken 90-minute block for each Exam-mode test or the Microsoft practice assessment. From 28 Dec to 1 Jan you are off work: up to 4 hours a day in 45 to 60 minute blocks, with 1 Jan kept lighter, about 2 to 3 hours. Nothing is scheduled from 18:00 to 21:00.",
    "Uplearn and Microsoft Learn links are large and open in a new tab.",
    "Review units need a bigger screen and a login. ROI and the Power Platform review are spoken: no writing.",
-   "Skip a slot without guilt and do the next unit. 24 and 26 Dec are light, and 25 Dec is a rest day."
+   "Skip a slot without guilt and do the next unit. 24 and 26 Dec are light, 25 Dec is a rest day, and 1 Jan is a bank holiday with a lighter day. The exam is Sat 2 Jan."
   ],
   "uplearnPlan": [
    "One adaptive AB-100 practice test: 60 questions, 90 minutes, from a pool of about 73, as stated on Uplearn's public page. There are no separate named mocks and no WAF, CAF or Dynamics 365 topic tags.",
@@ -52,9 +49,9 @@ window.AB100_DATA = {
    }
   ],
   "ifNotPlan": [
-   "If you do not pass on Mon 28 Dec, the earliest retake is Tue 29 Dec, if a slot is available. A retake on 29 or 30 Dec would probably be self-paid. A later retake would be 14 days after that.",
+   "If you do not pass on Sat 2 Jan, the earliest retake is 24 hours later, if a slot is available. A retake after 2 Jan would probably be self-paid. A later retake would be 14 days after that.",
    "If you pay for the exam yourself, check the price on the booking page. It was not shown on the Microsoft exam page when this plan was written.",
-   "If you cannot sit before 31 Dec, reset the plan for early January."
+   "If you cannot sit on 2 Jan, reset the plan after you have a new date."
   ],
   "sources": [
    {
@@ -78,7 +75,7 @@ window.AB100_DATA = {
     "site": "Microsoft Learn"
    },
    {
-    "title": "UK bank holidays, including 28 Dec 2026",
+    "title": "UK bank holidays, including 1 Jan 2027",
     "href": "https://www.gov.uk/bank-holidays",
     "site": "GOV.UK"
    },
@@ -1852,9 +1849,9 @@ window.AB100_DATA = {
    "objective": "Take Microsoft's free AB-100 practice assessment once, in one sitting, as a fresh first attempt.",
    "explain": [
     "Sign in and launch the assessment from the certification page, or from https://aka.ms/AB100-PA. This needs a Microsoft sign-in and is easier on a bigger screen.",
-    "Do this as a full first attempt, not in chunks, on 20 or 21 Dec. The 80 percent gate counts only on this fresh first attempt.",
+    "The first full attempt is on 20 Dec, in one sitting, and is the 80 percent gate. A second full attempt is planned around 29 Dec; it is useful practice but does not change the gate.",
     "Microsoft says the assessment is shorter than the real exam, does not use the real questions, and can be attempted as many times as you like. Later retakes are useful practice, but they do not change the gate.",
-    "If you are under 80 percent, keep revising from the revision pack and the units you missed, and consider a 29 or 30 Dec sitting if your booking allows a move."
+    "If you are under 80 percent on the first attempt, keep revising from the revision pack and the units you missed. The exam is Sat 2 Jan 2027."
    ],
    "links": [
     {
@@ -1880,8 +1877,8 @@ window.AB100_DATA = {
    "explain": [
     "Open the exam sandbox once so the screens are familiar.",
     "Check your booking, identification and Pearson VUE rules yourself. They were not verified here.",
-    "Mon 28 Dec 2026 is the UK substitute Boxing Day bank holiday. If you are sitting that day, confirm the test centre or online-proctoring slot is actually available.",
-    "Read only the bullets for your three weakest units, then stop."
+    "The exam is Sat 2 Jan 2027. 1 January is a UK bank holiday. Confirm the test centre or online-proctoring slot is actually available.",
+    "Do the full exam-day prep (sandbox, booking, identification) on Fri 1 Jan. On the morning of 2 Jan, read only the bullets for your weakest units, then stop."
    ],
    "links": [
     {
@@ -2411,40 +2408,77 @@ window.AB100_DATA = {
   {
    "iso": "2026-12-27",
    "label": "Sun 27 Dec",
-   "note": "About 90 minutes of 3 hours. Keep it light the day before the exam, then stop.",
+   "note": "Total 3 hours. First-pass redo of units not yet repeated after the 20 Dec assessment.",
    "items": [
-    {
-     "slot": "Block 1 (45 min)",
-     "id": "U35",
-     "min": 15
-    },
-    {
-     "slot": "Block 1 (45 min)",
-     "id": "U16",
-     "min": 15,
-     "note": "Read only the bullets for your weak units"
-    },
     {
      "slot": "Block 1 (45 min)",
      "id": "U03",
      "min": 15,
-     "note": "Read only the bullets for your weak units"
+     "note": "Redo the questions"
     },
     {
-     "slot": "Block 2 (45 min)",
-     "id": "U23",
+     "slot": "Block 1 (45 min)",
+     "id": "U04",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 1 (45 min)",
+     "id": "U05",
      "min": 15,
      "note": "Redo the questions"
     },
     {
      "slot": "Block 2 (45 min)",
-     "id": "U24",
+     "id": "U06",
      "min": 15,
      "note": "Redo the questions"
     },
     {
      "slot": "Block 2 (45 min)",
-     "id": "U28",
+     "id": "U08",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U09",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U15",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U16",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U17",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U18",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U19",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U20",
      "min": 15,
      "note": "Redo the questions"
     }
@@ -2453,20 +2487,446 @@ window.AB100_DATA = {
   {
    "iso": "2026-12-28",
    "label": "Mon 28 Dec",
-   "note": "Target exam day. UK substitute Boxing Day bank holiday. Sit only if the slot is confirmed. Book a time outside 18:00 to 21:00.",
-   "items": []
+   "note": "Off work. Total 4 hours in 60-minute blocks. Finish a first redo of every remaining unit, then start a second pass. Weight later blocks to the exam: Plan 35–40%, Design 30–35%, Deploy 20–25%.",
+   "items": [
+    {
+     "slot": "Block 1 (60 min)",
+     "id": "U10",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 1 (60 min)",
+     "id": "U11",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 1 (60 min)",
+     "id": "U21",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 1 (60 min)",
+     "id": "U22",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 2 (60 min)",
+     "id": "U23",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 2 (60 min)",
+     "id": "U24",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 2 (60 min)",
+     "id": "U25",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 2 (60 min)",
+     "id": "U29",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 3 (60 min)",
+     "id": "U02",
+     "min": 15,
+     "note": "Second pass. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 3 (60 min)",
+     "id": "U03",
+     "min": 15,
+     "note": "Second pass. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 3 (60 min)",
+     "id": "U04",
+     "min": 15,
+     "note": "Second pass. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 3 (60 min)",
+     "id": "U05",
+     "min": 15,
+     "note": "Second pass. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 4 (60 min)",
+     "id": "U12",
+     "min": 15,
+     "note": "Second pass. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 4 (60 min)",
+     "id": "U15",
+     "min": 15,
+     "note": "Second pass. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 4 (60 min)",
+     "id": "U16",
+     "min": 15,
+     "note": "Second pass. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 4 (60 min)",
+     "id": "U26",
+     "min": 15,
+     "note": "Second pass. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    }
+   ]
   },
   {
    "iso": "2026-12-29",
    "label": "Tue 29 Dec",
-   "note": "Fallback sitting. A retake on this day would probably be self-paid.",
-   "items": []
+   "note": "Off work. Total 4 hours. Second full Microsoft practice assessment in one unbroken 90-minute block, then review the misses. This attempt does not change the 80 percent gate.",
+   "items": [
+    {
+     "slot": "Block 1 (90 min)",
+     "id": "U34",
+     "min": 90,
+     "note": "Second full Microsoft practice assessment, in one sitting. This is practice, not the 80 percent gate."
+    },
+    {
+     "slot": "Block 2 (60 min)",
+     "id": "U34",
+     "min": 60,
+     "note": "Review the report and every question you missed. No new attempt. Bigger screen."
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U06",
+     "min": 15,
+     "note": "Redo. Swap for units you missed on today's assessment."
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U08",
+     "min": 15,
+     "note": "Redo. Swap for units you missed on today's assessment."
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U09",
+     "min": 15,
+     "note": "Redo. Swap for units you missed on today's assessment."
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U20",
+     "min": 15,
+     "note": "Redo. Swap for units you missed on today's assessment."
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U21",
+     "min": 15,
+     "note": "Redo. Swap for units you missed on today's assessment."
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U28",
+     "min": 15,
+     "note": "Redo. Swap for units you missed on today's assessment."
+    }
+   ]
   },
   {
    "iso": "2026-12-30",
    "label": "Wed 30 Dec",
-   "note": "Last fallback sitting. A retake on this day would probably be self-paid.",
-   "items": []
+   "note": "Off work. Total 4 hours. Targeted redo, weighted to the exam: Plan 35–40%, Design 30–35%, Deploy 20–25%. Swap in units you missed yesterday.",
+   "items": [
+    {
+     "slot": "Block 1 (60 min)",
+     "id": "U02",
+     "min": 15,
+     "note": "Plan. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 1 (60 min)",
+     "id": "U03",
+     "min": 15,
+     "note": "Plan. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 1 (60 min)",
+     "id": "U06",
+     "min": 15,
+     "note": "Plan. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 1 (60 min)",
+     "id": "U08",
+     "min": 15,
+     "note": "Plan. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 2 (60 min)",
+     "id": "U09",
+     "min": 15,
+     "note": "Plan then Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 2 (60 min)",
+     "id": "U11",
+     "min": 15,
+     "note": "Plan then Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 2 (60 min)",
+     "id": "U12",
+     "min": 15,
+     "note": "Plan then Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 2 (60 min)",
+     "id": "U14",
+     "min": 15,
+     "note": "Plan then Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 3 (60 min)",
+     "id": "U16",
+     "min": 15,
+     "note": "Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 3 (60 min)",
+     "id": "U18",
+     "min": 15,
+     "note": "Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 3 (60 min)",
+     "id": "U21",
+     "min": 15,
+     "note": "Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 3 (60 min)",
+     "id": "U23",
+     "min": 15,
+     "note": "Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 4 (60 min)",
+     "id": "U24",
+     "min": 15,
+     "note": "Deploy. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 4 (60 min)",
+     "id": "U26",
+     "min": 15,
+     "note": "Deploy. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 4 (60 min)",
+     "id": "U27",
+     "min": 15,
+     "note": "Deploy. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 4 (60 min)",
+     "id": "U29",
+     "min": 15,
+     "note": "Deploy. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    }
+   ]
+  },
+  {
+   "iso": "2026-12-31",
+   "label": "Thu 31 Dec",
+   "note": "Off work. Total 4 hours. Complementary redo pass of the units not covered yesterday, same exam weights. No commute slot today.",
+   "items": [
+    {
+     "slot": "Block 1 (60 min)",
+     "id": "U04",
+     "min": 15,
+     "note": "Plan. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 1 (60 min)",
+     "id": "U05",
+     "min": 15,
+     "note": "Plan. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 1 (60 min)",
+     "id": "U07",
+     "min": 15,
+     "note": "Plan. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 1 (60 min)",
+     "id": "U10",
+     "min": 15,
+     "note": "Plan. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 2 (60 min)",
+     "id": "U02",
+     "min": 15,
+     "note": "Plan then Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 2 (60 min)",
+     "id": "U08",
+     "min": 15,
+     "note": "Plan then Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 2 (60 min)",
+     "id": "U13",
+     "min": 15,
+     "note": "Plan then Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 2 (60 min)",
+     "id": "U15",
+     "min": 15,
+     "note": "Plan then Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 3 (60 min)",
+     "id": "U17",
+     "min": 15,
+     "note": "Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 3 (60 min)",
+     "id": "U19",
+     "min": 15,
+     "note": "Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 3 (60 min)",
+     "id": "U20",
+     "min": 15,
+     "note": "Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 3 (60 min)",
+     "id": "U22",
+     "min": 15,
+     "note": "Design. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 4 (60 min)",
+     "id": "U24",
+     "min": 15,
+     "note": "Deploy. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 4 (60 min)",
+     "id": "U25",
+     "min": 15,
+     "note": "Deploy. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 4 (60 min)",
+     "id": "U27",
+     "min": 15,
+     "note": "Deploy. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    },
+    {
+     "slot": "Block 4 (60 min)",
+     "id": "U28",
+     "min": 15,
+     "note": "Deploy. Redo the questions. Swap for a weaker unit if the 20 Dec assessment showed one."
+    }
+   ]
+  },
+  {
+   "iso": "2027-01-01",
+   "label": "Fri 1 Jan",
+   "note": "New Year's Day bank holiday. Lighter day, about 3 hours. Full exam-day prep first, then bullets only for your weakest units. Exam tomorrow.",
+   "items": [
+    {
+     "slot": "Block 1 (45 min)",
+     "id": "U35",
+     "min": 45,
+     "note": "Exam-day prep: open the sandbox, check your booking, identification and Pearson VUE rules."
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U12",
+     "min": 15,
+     "note": "Read only the bullets for your weak units, then stop."
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U16",
+     "min": 15,
+     "note": "Read only the bullets for your weak units, then stop."
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U23",
+     "min": 15,
+     "note": "Read only the bullets for your weak units, then stop."
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U02",
+     "min": 15,
+     "note": "Read only the bullets for your weak units, then stop."
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U06",
+     "min": 15,
+     "note": "Read only the bullets for your weak units, then stop."
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U28",
+     "min": 15,
+     "note": "Read only the bullets for your weak units, then stop."
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U10",
+     "min": 15,
+     "note": "Read only the bullets for your weak units, then stop."
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U26",
+     "min": 15,
+     "note": "Read only the bullets for your weak units, then stop."
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U29",
+     "min": 15,
+     "note": "Read only the bullets for your weak units, then stop."
+    }
+   ]
+  },
+  {
+   "iso": "2027-01-02",
+   "label": "Sat 2 Jan",
+   "note": "Target exam day. Morning warm-up only, then sit the exam. Book a time outside 18:00 to 21:00. There is no fallback sitting after today in this plan window. A retake would be 24 hours or more later, and would probably be self-paid.",
+   "items": [
+    {
+     "slot": "Morning warm-up (30 min)",
+     "id": "U35",
+     "min": 30,
+     "note": "Read only the bullets for your weakest units, then stop. Exam today."
+    }
+   ]
   }
  ]
 };

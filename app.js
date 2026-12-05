@@ -48,6 +48,10 @@
   function daysBetween(a, b) {
     return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000);
   }
+  function examShort() {
+    var p = String(META.examLabel || "").split(/\s+/);
+    return p.length >= 3 ? p[1] + " " + p[2] : (META.examLabel || "exam");
+  }
   function slotKey(iso, idx, id) { return id + "@" + iso + "#" + idx; }
   function adhocKey(id) { return id + "@adhoc"; }
   function fmtTime(ts) {
@@ -244,7 +248,7 @@
       h("div", { class: "stats", role: "group", "aria-label": "Overall progress" },
         h("div", { class: "stat" }, h("b", { text: s.done + "/" + s.total }), h("span", { text: "units done" })),
         h("div", { class: "stat" }, h("b", { text: s.avg === null ? "–" : s.avg + "%" }), h("span", { text: "average score" })),
-        h("div", { class: "stat" }, h("b", { text: dteText }), h("span", { text: dte > 0 ? "days to 28 Dec" : "28 Dec exam" }))),
+        h("div", { class: "stat" }, h("b", { text: dteText }), h("span", { text: dte > 0 ? "days to " + examShort() : examShort() + " exam" }))),
       h("div", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct), "aria-label": "Units done" }, h("i", { style: "width:" + pct + "%" })));
 
     if (day.note) out.appendChild(h("div", { class: "card" }, h("p", { text: day.note })));
@@ -316,7 +320,7 @@
   function viewSchedule() {
     setActiveTab("schedule");
     var today = londonToday();
-    var out = h("div", null, h("h2", { text: "Schedule" }), h("p", { class: "muted small", text: "6 to 30 Dec 2026. Weekdays: 30 minutes in short slots, with Thursday as the commute day. Weekends: about 3 hours in blocks. Nothing is scheduled between 18:00 and 21:00. Tap a unit to open it." }));
+    var out = h("div", null, h("h2", { text: "Schedule" }), h("p", { class: "muted small", text: "6 Dec 2026 to 2 Jan 2027. Until 24 Dec, weekdays are 30 minutes in short slots, with Thursday as the commute day, and weekends are about 3 hours in blocks. From 28 Dec to 1 Jan, while you are off work, days are up to 4 hours in 45 to 60 minute blocks, with 1 Jan kept lighter. Nothing is scheduled between 18:00 and 21:00. Tap a unit to open it." }));
     DAYS.forEach(function (d) {
       var card = h("div", { class: "card" }, h("h3", null, d.label, d.iso === today ? badge("Today", "ok") : null));
       if (d.note) card.appendChild(h("p", { class: "small", text: d.note }));
