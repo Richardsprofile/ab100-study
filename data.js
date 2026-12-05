@@ -14,25 +14,25 @@ window.AB100_DATA = {
    "Check your Microsoft exam voucher with your certifications team or on the Microsoft Learn credentials dashboard, then book for Mon 28 Dec. That day is the UK substitute Boxing Day bank holiday, so book early or use online proctoring, at a time outside 18:00 to 21:00. A Microsoft exam voucher must be used to sit the exam before that voucher expires; Pearson VUE says the expiry cannot be extended.",
    "Uplearn practice access ends 12 Dec, with 9 attempts left. Your Microsoft exam voucher is separate."
   ],
-  "dayHint": "After 21:00 is optional. Skip a day without guilt and do the next unit. On a commute, use the phone's built-in read-aloud, such as Spoken Content or Safari Reader on iPhone, or Select to Speak on Android.",
+  "dayHint": "Weekdays are 30 minutes in two short 15-minute slots. Thursday is your commute day, so its first slot is Commute (listen/read). Weekends are about 3 hours in 45-minute blocks, with a 90-minute block for each Exam-mode test. Skip a slot without guilt and do the next unit. On the commute, use the phone's built-in read-aloud, such as Spoken Content or Safari Reader on iPhone, or Select to Speak on Android.",
   "glance": [
    "Target exam: Mon 28 Dec 2026, with Tue 29 or Wed 30 Dec as fallbacks. Microsoft Credentials support confirmed in writing that the qualifying prerequisite certification already held counts towards the Expert certification. The certification page lists a newer prerequisite exam, so keep the confirmation email.",
    "Retake rule, from Microsoft Learn: wait 24 hours after a first fail, then 14 days between later attempts, up to five in 12 months. A retake on 29 or 30 Dec would probably be self-paid.",
    "Gate: 80 percent or more on a fresh first attempt of Microsoft's practice assessment, on 20 or 21 Dec. The assessment is shorter than the real exam and can be retaken without limit, but later scores do not count for the gate.",
-   "Library: 35 units. Plan 10, Design 12, Deploy 6, Tests 7. Design is 34 percent of the library, inside the 30 to 35 percent exam weight. CAF, WAF and Dynamics 365 Copilot sit early, in the first week after the baseline."
+   "Library: 35 units. Plan 10, Design 12, Deploy 6, Tests 7. Design is 34 percent of the library, inside the 30 to 35 percent exam weight. CAF, WAF and Dynamics 365 Copilot sit early, in the first week after the baseline. Your commitment: 30 minutes on weekdays (Thursday is the commute day) and 3 hours on each weekend day, always in short slots."
   ],
   "howTo": [
    "Tap Start on the Today screen. You will see one unit at a time: the explainer, then the questions. Tap A, B or C, see if you were right and why, then go to the next question. At the end you get a score, then Mark done, Next or Back.",
-   "Commute: Listen/Read units. Use the phone's built-in read-aloud. Lunch: a Read unit or an Uplearn session. After 21:00 is optional. Nothing is scheduled from 18:00 to 21:00.",
+   "Weekdays: two 15-minute slots, 30 minutes in all. Thursday is your commute day: the first slot is a Listen/Read unit on the train, using the phone's built-in read-aloud. Weekends: about 3 hours in 45-minute blocks, plus one unbroken 90-minute block for each Exam-mode test. Nothing is scheduled from 18:00 to 21:00.",
    "Uplearn and Microsoft Learn links are large and open in a new tab.",
    "Review units need a bigger screen and a login. ROI and the Power Platform review are spoken: no writing.",
-   "Skip a day without guilt and do the next unit. 24 and 26 Dec are light, and 25 Dec is a rest day."
+   "Skip a slot without guilt and do the next unit. 24 and 26 Dec are light, and 25 Dec is a rest day."
   ],
   "uplearnPlan": [
    "One adaptive AB-100 practice test: 60 questions, 90 minutes, from a pool of about 73, as stated on Uplearn's public page. There are no separate named mocks and no WAF, CAF or Dynamics 365 topic tags.",
    "Use Uplearn only for question style and timing. It still uses the pre-16 Nov weights of 30 / 30 / 45. Use Microsoft's weights when you judge readiness.",
-   "The 10 attempts are shared across Practice, Exam, Topic and Recovery. Nine remain, and all of them should be finished by 12 Dec.",
-   "Attempt 1, Sun 6 Dec: Exam-mode baseline, 90 minutes, no pause. Attempts 2 to 7, 7 to 11 Dec: Topic or Practice, aimed at weak areas plus CAF, WAF and Dynamics 365 Copilot if you can. Attempt 8: Recovery. Attempt 9, 11 or 12 Dec: final Exam-mode mock, 90 minutes, no pause.",
+   "The 10 attempts are shared across Practice, Exam, Topic and Recovery. Nine remain. With 30 minutes on weekdays and 3 hours at weekends, this plan uses five, or six if the optional Fri 11 Dec Topic attempt can be stopped after 15 minutes. Unused attempts end with access on 12 Dec.",
+   "Sun 6 Dec: Exam-mode baseline, 90 minutes in one block, no pause, then review the report and one Topic or Practice session. Optional Fri 11 Dec: a Topic or Practice session, only if it lets you stop after 15 minutes. Sat 12 Dec: Topic or Practice, then Recovery, then the final Exam-mode mock, 90 minutes in one block, no pause. Aim Topic or Practice at weak areas plus CAF, WAF and Dynamics 365 Copilot if you can.",
    "Screenshot every question you get wrong, and keep a revision pack. Later scores will be inflated because the bank is small.",
    "The public FAQ says a test cannot be paused. Exam mode is planned as one sitting. Whether Topic or Practice can be stopped after 15 minutes is unconfirmed.",
    "From 13 Dec, switch to Microsoft's free practice assessment. Do not take that first full attempt until 20 or 21 Dec, so the 80 percent gate stays a fresh first attempt."
@@ -107,7 +107,7 @@ window.AB100_DATA = {
    "skill": "All domains. First Uplearn attempt, used only for style, timing and a rough baseline.",
    "objective": "Sit the one long 90-minute Uplearn Exam-mode test.",
    "explain": [
-    "This is the only long session today: 60 questions, 90 minutes, Exam mode. The public FAQ says a test cannot be paused, so use a weekend or long train block.",
+    "This is the only long session today: 60 questions, 90 minutes, Exam mode. The public FAQ says a test cannot be paused, so do it in one unbroken 90-minute weekend block.",
     "This uses Uplearn attempt 1 of 9. Practice access ends 12 Dec.",
     "Do not guess wildly. Read each scenario as a solution architect would.",
     "Screenshot every question you get wrong. You will build a revision pack from those shots.",
@@ -1799,7 +1799,7 @@ window.AB100_DATA = {
    "objective": "Use one Recovery-mode attempt on the items you missed.",
    "explain": [
     "Open Uplearn and choose Recovery mode. This uses one attempt, and should be the eighth of nine, after the six Topic or Practice sessions.",
-    "Work the items you missed. Screenshot every new miss as well.",
+    "Open Uplearn and choose Recovery mode. This uses one attempt, and should come after the Topic or Practice sessions.",
     "This is still the same small bank, so treat the score as practice, not proof you will pass.",
     "Keep the revision pack. From tomorrow, Uplearn access may have ended."
    ],
@@ -1813,7 +1813,7 @@ window.AB100_DATA = {
      "href": "https://uplearn.ai/my_exam_history.php"
     }
    ],
-   "uplearn": "Recovery mode, attempt 8 of 9, by 12 Dec.",
+   "uplearn": "Recovery mode, after the Topic or Practice sessions, by 12 Dec.",
    "qa": []
   },
   {
@@ -1824,8 +1824,8 @@ window.AB100_DATA = {
    "skill": "All domains. Last Uplearn attempt, still only for style and timing.",
    "objective": "Sit the second long 90-minute Exam-mode test, before access ends.",
    "explain": [
-    "This is the second long session: 60 questions, 90 minutes, Exam mode, with no pause. Use a weekend block on 11 or 12 Dec.",
-    "This should be attempt 9 of 9. Practice access ends 12 Dec.",
+    "This is the second long session: 60 questions, 90 minutes, Exam mode, with no pause. Do it in one unbroken 90-minute block on Sat 12 Dec.",
+    "This should be your last attempt. Practice access ends 12 Dec.",
     "Screenshot every miss. Compare the report with the 6 Dec baseline, but remember repeats will inflate the score.",
     "From 13 Dec, switch to Microsoft's free practice assessment. That is the score that matters for the 80 percent gate."
    ],
@@ -1839,7 +1839,7 @@ window.AB100_DATA = {
      "href": "https://uplearn.ai/my_exam_history.php"
     }
    ],
-   "uplearn": "Exam mode, attempt 9 of 9, by 12 Dec. No pause.",
+   "uplearn": "Exam mode, the last attempt, by 12 Dec. No pause.",
    "longSession": true,
    "qa": []
   },
@@ -1901,117 +1901,111 @@ window.AB100_DATA = {
   {
    "iso": "2026-12-06",
    "label": "Sun 6 Dec",
-   "note": "One long Uplearn Exam-mode baseline, 90 minutes, no pause. Then review the report on a bigger screen.",
+   "note": "Total 3 hours. Uplearn baseline first, in one unbroken 90-minute block, then review and one Topic or Practice session.",
    "items": [
     {
-     "slot": "Weekend slot",
+     "slot": "Block 1 (90 min)",
      "id": "U01",
-     "note": "Attempt 1 of 9, 90 minutes"
+     "min": 90,
+     "note": "Attempt 1, 90 minutes, no pause. This is the one unbroken 90 minutes of the day."
     },
     {
-     "slot": "Weekend slot",
+     "slot": "Block 2 (45 min)",
      "id": "U30",
-     "note": "No attempt. Bigger screen and login"
+     "min": 45,
+     "note": "No attempt. Bigger screen and login. Review the report and start the revision pack."
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U31",
+     "min": 45,
+     "note": "Topic or Practice session, aim at the weak areas from the report. If the mode lets you stop, stop at a question boundary after about 45 minutes."
     }
    ]
   },
   {
    "iso": "2026-12-07",
    "label": "Mon 7 Dec",
+   "note": "30 minutes: CAF.",
    "items": [
     {
-     "slot": "Commute",
-     "id": "U02"
+     "slot": "Slot 1 (15 min)",
+     "id": "U02",
+     "min": 15
     },
     {
-     "slot": "Lunch",
-     "id": "U03"
-    },
-    {
-     "slot": "After 21:00",
-     "id": "U31",
-     "note": "Attempt 2 of 9, Topic or Practice",
-     "optional": true
+     "slot": "Slot 2 (15 min)",
+     "id": "U03",
+     "min": 15
     }
    ]
   },
   {
    "iso": "2026-12-08",
    "label": "Tue 8 Dec",
+   "note": "30 minutes: WAF. U13 is spoken, no writing.",
    "items": [
     {
-     "slot": "Commute",
-     "id": "U12"
+     "slot": "Slot 1 (15 min)",
+     "id": "U12",
+     "min": 15
     },
     {
-     "slot": "Lunch",
-     "id": "U13"
-    },
-    {
-     "slot": "After 21:00",
-     "id": "U31",
-     "note": "Attempt 3 of 9, Topic or Practice, aim WAF if you can",
-     "optional": true
+     "slot": "Slot 2 (15 min)",
+     "id": "U13",
+     "min": 15
     }
    ]
   },
   {
    "iso": "2026-12-09",
    "label": "Wed 9 Dec",
+   "note": "30 minutes: Copilot in Dynamics 365.",
    "items": [
     {
-     "slot": "Commute",
-     "id": "U14"
+     "slot": "Slot 1 (15 min)",
+     "id": "U14",
+     "min": 15
     },
     {
-     "slot": "Lunch",
-     "id": "U15"
-    },
-    {
-     "slot": "After 21:00",
-     "id": "U31",
-     "note": "Attempt 4 of 9, Topic or Practice, aim D365 if you can",
-     "optional": true
+     "slot": "Slot 2 (15 min)",
+     "id": "U15",
+     "min": 15
     }
    ]
   },
   {
    "iso": "2026-12-10",
    "label": "Thu 10 Dec",
+   "note": "30 minutes. Commute day: listen or read on the train.",
    "items": [
     {
-     "slot": "Commute",
-     "id": "U16"
+     "slot": "Commute (listen/read, 15 min)",
+     "id": "U16",
+     "min": 15
     },
     {
-     "slot": "Lunch",
-     "id": "U17"
-    },
-    {
-     "slot": "After 21:00",
-     "id": "U31",
-     "note": "Attempt 5 of 9, Topic or Practice",
-     "optional": true
+     "slot": "Slot 1 (15 min)",
+     "id": "U17",
+     "min": 15
     }
    ]
   },
   {
    "iso": "2026-12-11",
    "label": "Fri 11 Dec",
+   "note": "30 minutes. Uplearn access ends tomorrow.",
    "items": [
     {
-     "slot": "Commute",
-     "id": "U18"
+     "slot": "Slot 1 (15 min)",
+     "id": "U18",
+     "min": 15
     },
     {
-     "slot": "Lunch",
+     "slot": "Slot 2 (15 min)",
      "id": "U31",
-     "note": "Attempt 6 of 9, Topic or Practice"
-    },
-    {
-     "slot": "After 21:00",
-     "id": "U31",
-     "note": "Attempt 7 of 9, Topic or Practice",
+     "min": 15,
+     "note": "Optional Topic or Practice session. Only do it if the mode lets you stop after 15 minutes. If it does not, skip it and use tomorrow.",
      "optional": true
     }
    ]
@@ -2019,225 +2013,366 @@ window.AB100_DATA = {
   {
    "iso": "2026-12-12",
    "label": "Sat 12 Dec",
-   "note": "Last day of Uplearn practice access. Recovery, then the final Exam-mode mock, 90 minutes, no pause.",
+   "note": "Last day of Uplearn practice access. Total 3 hours: Topic or Practice, Recovery, then the final Exam-mode mock in one unbroken 90-minute block.",
    "items": [
     {
-     "slot": "Weekend slot",
-     "id": "U32",
-     "note": "Attempt 8 of 9, Recovery"
+     "slot": "Block 1 (45 min)",
+     "id": "U31",
+     "min": 45,
+     "note": "Topic or Practice session, aim at remaining weak areas. If the mode lets you stop, stop after about 45 minutes."
     },
     {
-     "slot": "Weekend slot",
+     "slot": "Block 2 (45 min)",
+     "id": "U32",
+     "min": 45,
+     "note": "Recovery mode, on the items you missed"
+    },
+    {
+     "slot": "Block 3 (90 min)",
      "id": "U33",
-     "note": "Attempt 9 of 9, 90 minutes"
+     "min": 90,
+     "note": "Final Exam-mode mock, 90 minutes, no pause. This is the one unbroken 90 minutes of the day."
     }
    ]
   },
   {
    "iso": "2026-12-13",
    "label": "Sun 13 Dec",
-   "note": "From today, use Microsoft's practice assessment only after 20 Dec, and the questions on this page until then. Revise from your screenshot pack.",
+   "note": "Total 3 hours. From today, use Microsoft's practice assessment only after 20 Dec, and the questions on this page until then. Revise from your screenshot pack.",
    "items": [
     {
-     "slot": "Weekend slot",
-     "id": "U04"
+     "slot": "Block 1 (45 min)",
+     "id": "U04",
+     "min": 15
     },
     {
-     "slot": "Weekend slot",
-     "id": "U05"
+     "slot": "Block 1 (45 min)",
+     "id": "U05",
+     "min": 15
     },
     {
-     "slot": "Weekend slot",
+     "slot": "Block 1 (45 min)",
      "id": "U06",
-     "optional": true
+     "min": 15
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U07",
+     "min": 15
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U08",
+     "min": 15
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U09",
+     "min": 15
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U10",
+     "min": 15,
+     "note": "Spoken, no writing"
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U11",
+     "min": 15
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U02",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U03",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U12",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U13",
+     "min": 15,
+     "note": "Redo the questions"
     }
    ]
   },
   {
    "iso": "2026-12-14",
    "label": "Mon 14 Dec",
+   "note": "30 minutes.",
    "items": [
     {
-     "slot": "Commute",
-     "id": "U07"
+     "slot": "Slot 1 (15 min)",
+     "id": "U19",
+     "min": 15
     },
     {
-     "slot": "Lunch",
-     "id": "U08"
-    },
-    {
-     "slot": "After 21:00",
-     "id": "U09",
-     "optional": true
+     "slot": "Slot 2 (15 min)",
+     "id": "U20",
+     "min": 15
     }
    ]
   },
   {
    "iso": "2026-12-15",
    "label": "Tue 15 Dec",
+   "note": "30 minutes.",
    "items": [
     {
-     "slot": "Commute",
-     "id": "U10"
+     "slot": "Slot 1 (15 min)",
+     "id": "U21",
+     "min": 15
     },
     {
-     "slot": "Lunch",
-     "id": "U11"
-    },
-    {
-     "slot": "After 21:00",
-     "id": "U19",
-     "optional": true
+     "slot": "Slot 2 (15 min)",
+     "id": "U22",
+     "min": 15
     }
    ]
   },
   {
    "iso": "2026-12-16",
    "label": "Wed 16 Dec",
+   "note": "30 minutes.",
    "items": [
     {
-     "slot": "Commute",
-     "id": "U20"
+     "slot": "Slot 1 (15 min)",
+     "id": "U25",
+     "min": 15
     },
     {
-     "slot": "Lunch",
-     "id": "U21"
-    },
-    {
-     "slot": "After 21:00",
-     "id": "U22",
-     "optional": true
+     "slot": "Slot 2 (15 min)",
+     "id": "U26",
+     "min": 15
     }
    ]
   },
   {
    "iso": "2026-12-17",
    "label": "Thu 17 Dec",
+   "note": "30 minutes. Commute day: listen or read on the train.",
    "items": [
     {
-     "slot": "Commute",
-     "id": "U23"
+     "slot": "Commute (listen/read, 15 min)",
+     "id": "U23",
+     "min": 15
     },
     {
-     "slot": "Lunch",
-     "id": "U24"
-    },
-    {
-     "slot": "After 21:00",
-     "id": "U25",
-     "optional": true
+     "slot": "Slot 1 (15 min)",
+     "id": "U24",
+     "min": 15
     }
    ]
   },
   {
    "iso": "2026-12-18",
    "label": "Fri 18 Dec",
+   "note": "30 minutes.",
    "items": [
     {
-     "slot": "Commute",
-     "id": "U26"
+     "slot": "Slot 1 (15 min)",
+     "id": "U27",
+     "min": 15
     },
     {
-     "slot": "Lunch",
-     "id": "U27"
-    },
-    {
-     "slot": "After 21:00",
+     "slot": "Slot 2 (15 min)",
      "id": "U28",
-     "optional": true
+     "min": 15
     }
    ]
   },
   {
    "iso": "2026-12-19",
    "label": "Sat 19 Dec",
+   "note": "Total 3 hours. Last new unit (U29), then redo. Tomorrow is the first full Microsoft practice assessment, so keep tonight light.",
    "items": [
     {
-     "slot": "Weekend slot",
-     "id": "U29"
+     "slot": "Block 1 (45 min)",
+     "id": "U29",
+     "min": 15
     },
     {
-     "slot": "Weekend slot",
-     "id": "U21",
-     "note": "Redo the questions only"
+     "slot": "Block 1 (45 min)",
+     "id": "U14",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 1 (45 min)",
+     "id": "U15",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U16",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U17",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U18",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U05",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U07",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U11",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U08",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U09",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 4 (45 min)",
+     "id": "U19",
+     "min": 15,
+     "note": "Redo the questions"
     }
    ]
   },
   {
    "iso": "2026-12-20",
    "label": "Sun 20 Dec",
-   "note": "First full Microsoft practice assessment. This first attempt is the 80 percent gate.",
+   "note": "Total 3 hours. The 80 percent gate is the fresh first attempt in Block 1. If your result shows other weak units, swap them into Blocks 2 and 3.",
    "items": [
     {
-     "slot": "Weekend slot",
-     "id": "U34"
+     "slot": "Block 1 (90 min)",
+     "id": "U34",
+     "min": 90,
+     "note": "First full Microsoft practice assessment, in one sitting. This first attempt is the 80 percent gate. This is the one unbroken block of the day. The unit does not state the length, so 90 minutes is reserved."
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U21",
+     "min": 15,
+     "note": "Redo the questions. Swap for your weakest unit from the assessment result."
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U22",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U23",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U24",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U26",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 3 (45 min)",
+     "id": "U27",
+     "min": 15,
+     "note": "Redo the questions"
     }
    ]
   },
   {
    "iso": "2026-12-21",
    "label": "Mon 21 Dec",
-   "note": "Overflow day if you need a quieter slot for the first full assessment. Otherwise redo missed questions.",
+   "note": "30 minutes. Redo, focused on what the assessment showed.",
    "items": [
     {
-     "slot": "Commute",
-     "id": "U12",
-     "note": "Redo questions"
+     "slot": "Slot 1 (15 min)",
+     "id": "U27",
+     "min": 15,
+     "note": "Redo the questions"
     },
     {
-     "slot": "Lunch",
-     "id": "U03",
-     "note": "Redo questions"
-    },
-    {
-     "slot": "After 21:00",
-     "id": "U16",
-     "note": "Redo questions",
-     "optional": true
+     "slot": "Slot 2 (15 min)",
+     "id": "U28",
+     "min": 15,
+     "note": "Redo the questions"
     }
    ]
   },
   {
    "iso": "2026-12-22",
    "label": "Tue 22 Dec",
+   "note": "30 minutes. Redo.",
    "items": [
     {
-     "slot": "Commute",
-     "id": "U02",
-     "note": "Redo questions"
+     "slot": "Slot 1 (15 min)",
+     "id": "U12",
+     "min": 15,
+     "note": "Redo the questions"
     },
     {
-     "slot": "Lunch",
+     "slot": "Slot 2 (15 min)",
      "id": "U14",
-     "note": "Redo questions"
-    },
-    {
-     "slot": "After 21:00",
-     "id": "U26",
-     "note": "Redo questions",
-     "optional": true
+     "min": 15,
+     "note": "Redo the questions"
     }
    ]
   },
   {
    "iso": "2026-12-23",
    "label": "Wed 23 Dec",
+   "note": "30 minutes. Redo.",
    "items": [
     {
-     "slot": "Commute",
-     "id": "U24",
-     "note": "Redo questions"
+     "slot": "Slot 1 (15 min)",
+     "id": "U02",
+     "min": 15,
+     "note": "Redo the questions"
     },
     {
-     "slot": "Lunch",
-     "id": "U27",
-     "note": "Redo questions"
-    },
-    {
-     "slot": "After 21:00",
-     "id": "U29",
-     "note": "Redo questions",
-     "optional": true
+     "slot": "Slot 2 (15 min)",
+     "id": "U26",
+     "min": 15,
+     "note": "Redo the questions"
     }
    ]
   },
@@ -2247,9 +2382,10 @@ window.AB100_DATA = {
    "note": "Light day. One 15-minute session, or none.",
    "items": [
     {
-     "slot": "Lunch",
+     "slot": "Slot 1 (15 min)",
      "id": "U13",
-     "note": "Redo questions"
+     "min": 15,
+     "note": "Redo the questions"
     }
    ]
   },
@@ -2265,19 +2401,52 @@ window.AB100_DATA = {
    "note": "Light day. One 15-minute session, or none.",
    "items": [
     {
-     "slot": "Weekend slot",
+     "slot": "Block 1 (15 min)",
      "id": "U07",
-     "note": "Redo questions"
+     "min": 15,
+     "note": "Redo the questions"
     }
    ]
   },
   {
    "iso": "2026-12-27",
    "label": "Sun 27 Dec",
+   "note": "About 90 minutes of 3 hours. Keep it light the day before the exam, then stop.",
    "items": [
     {
-     "slot": "Weekend slot",
-     "id": "U35"
+     "slot": "Block 1 (45 min)",
+     "id": "U35",
+     "min": 15
+    },
+    {
+     "slot": "Block 1 (45 min)",
+     "id": "U16",
+     "min": 15,
+     "note": "Read only the bullets for your weak units"
+    },
+    {
+     "slot": "Block 1 (45 min)",
+     "id": "U03",
+     "min": 15,
+     "note": "Read only the bullets for your weak units"
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U23",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U24",
+     "min": 15,
+     "note": "Redo the questions"
+    },
+    {
+     "slot": "Block 2 (45 min)",
+     "id": "U28",
+     "min": 15,
+     "note": "Redo the questions"
     }
    ]
   },
