@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AB-100 Study</title>
+<meta name="description" content="Byte-sized AB-100 study units with quizzes and progress saved on your device.">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1420" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AB-100 Study">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <h1 class="brand">AB-100 Study</h1>
+  <button id="savestate" class="pill" type="button" aria-live="polite"></button>
+</header>
+<main id="main" tabindex="-1"><noscript><p class="card">This app needs JavaScript.</p></noscript></main>
+<nav class="tabs" aria-label="Main">
+  <a href="#/" data-tab="today"><span aria-hidden="true">🏠</span>Today</a>
+  <a href="#/units" data-tab="units"><span aria-hidden="true">📚</span>Units</a>
+  <a href="#/schedule" data-tab="schedule"><span aria-hidden="true">🗓️</span>Schedule</a>
+  <a href="#/plan" data-tab="plan"><span aria-hidden="true">🧭</span>Plan</a>
+  <a href="#/backup" data-tab="backup"><span aria-hidden="true">💾</span>Backup</a>
+</nav>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
