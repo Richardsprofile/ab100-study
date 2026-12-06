@@ -19,18 +19,20 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <h1 class="brand">AB-100 Study</h1>
-  <button id="savestate" class="pill" type="button" aria-live="polite"></button>
-</header>
-<main id="main" tabindex="-1"><noscript><p class="card">This app needs JavaScript.</p></noscript></main>
-<nav class="tabs" aria-label="Main">
-  <a href="#/" data-tab="today"><span aria-hidden="true">🏠</span>Today</a>
-  <a href="#/units" data-tab="units"><span aria-hidden="true">📚</span>Units</a>
-  <a href="#/schedule" data-tab="schedule"><span aria-hidden="true">🗓️</span>Schedule</a>
-  <a href="#/plan" data-tab="plan"><span aria-hidden="true">🧭</span>Plan</a>
-  <a href="#/backup" data-tab="backup"><span aria-hidden="true">💾</span>Backup</a>
-</nav>
+<div class="app">
+  <header class="top">
+    <h1 class="brand">AB-100 Study</h1>
+    <button id="savestate" class="pill" type="button" aria-live="polite"></button>
+  </header>
+  <nav class="tabs" aria-label="Main">
+    <a href="#/" data-tab="today"><span aria-hidden="true">🏠</span>Today</a>
+    <a href="#/units" data-tab="units"><span aria-hidden="true">📚</span>Units</a>
+    <a href="#/schedule" data-tab="schedule"><span aria-hidden="true">🗓️</span>Schedule</a>
+    <a href="#/plan" data-tab="plan"><span aria-hidden="true">🧭</span>Plan</a>
+    <a href="#/backup" data-tab="backup"><span aria-hidden="true">💾</span>Backup</a>
+  </nav>
+  <main id="main" tabindex="-1"><noscript><p class="card">This app needs JavaScript.</p></noscript></main>
+</div>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

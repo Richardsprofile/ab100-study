@@ -48,10 +48,6 @@
   function daysBetween(a, b) {
     return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000);
   }
-  function examShort() {
-    var p = String(META.examLabel || "").split(/\s+/);
-    return p.length >= 3 ? p[1] + " " + p[2] : (META.examLabel || "exam");
-  }
   function slotKey(iso, idx, id) { return id + "@" + iso + "#" + idx; }
   function adhocKey(id) { return id + "@adhoc"; }
   function fmtTime(ts) {
@@ -192,7 +188,7 @@
     }
     var day = dayByIso(route[1]); var idx = parseInt(route[2], 10);
     if (!day || !(idx >= 0 && idx < day.items.length)) return null;
-    return { kind: "day", day: day, items: day.items.map(function (it, i) { return { id: it.id, key: slotKey(day.iso, i, it.id), slot: it.slot, note: it.note, optional: it.optional, min: it.min }; }), pos: idx, id: day.iso + "#" + idx };
+    return { kind: "day", day: day, items: day.items.map(function (it, i) { return { id: it.id, key: slotKey(day.iso, i, it.id), slot: it.slot, note: it.note, optional: it.optional }; }), pos: idx, id: day.iso + "#" + idx };
   }
   function visibleUnits(f) {
     return UNITS.filter(function (u) { return f === "All" || (f === "Gaps" && !!u.gap) || (f === "Tests" && u.domain === "All") || u.domain === f; });
@@ -223,7 +219,7 @@
         h("div", { class: "t", text: it.id + " · " + unit.title }),
         it.note ? h("div", { class: "d", text: it.note }) : null,
         h("div", null,
-          badge(unit.type), it.optional ? badge("optional") : null, unit.longSession ? badge("long session") : badge((it.min || 15) + " min"),
+          badge(unit.type), it.optional ? badge("optional") : null, unit.longSession ? badge("long session") : badge("15 min"),
           unit.gap ? badge("Gap: " + unit.gap, "gap") : null,
           done ? badge("✓ done" + (rec.total ? " " + rec.correct + "/" + rec.total : ""), "ok") : (st.done ? badge("done elsewhere", "ok") : null))));
     return a;
@@ -248,7 +244,7 @@
       h("div", { class: "stats", role: "group", "aria-label": "Overall progress" },
         h("div", { class: "stat" }, h("b", { text: s.done + "/" + s.total }), h("span", { text: "units done" })),
         h("div", { class: "stat" }, h("b", { text: s.avg === null ? "–" : s.avg + "%" }), h("span", { text: "average score" })),
-        h("div", { class: "stat" }, h("b", { text: dteText }), h("span", { text: dte > 0 ? "days to " + examShort() : examShort() + " exam" }))),
+        h("div", { class: "stat" }, h("b", { text: dteText }), h("span", { text: dte > 0 ? "days to 28 Dec" : "28 Dec exam" }))),
       h("div", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct), "aria-label": "Units done" }, h("i", { style: "width:" + pct + "%" })));
 
     if (day.note) out.appendChild(h("div", { class: "card" }, h("p", { text: day.note })));
@@ -262,7 +258,9 @@
       var anyDone = day.items.some(function (it, i) { var r = getRec(slotKey(day.iso, i, it.id)); return r && r.done; });
       var label = firstTodo < 0 ? "Review today's units" : anyDone ? "Continue" : "Start";
       out.appendChild(h("a", { class: "btn primary big", href: "#/play/" + day.iso + "/" + (firstTodo < 0 ? 0 : firstTodo) }, label + " ▶"));
-      day.items.forEach(function (it, idx) { out.appendChild(itemRow(it, idx, day, unitById(it.id), iso === today)); });
+      var todayGrid = h("div", { class: "item-grid" });
+      day.items.forEach(function (it, idx) { todayGrid.appendChild(itemRow(it, idx, day, unitById(it.id), iso === today)); });
+      out.appendChild(todayGrid);
     } else {
       out.appendChild(h("p", { text: "There is no study session on this day." }));
     }
@@ -271,7 +269,7 @@
     out.appendChild(h("div", { class: "row" },
       h("a", { class: "btn", href: prev ? "#/day/" + prev.iso : "#/", "aria-disabled": prev ? null : "true" }, "← " + (prev ? prev.label : "Start")),
       h("a", { class: "btn", href: next ? "#/day/" + next.iso : "#/", "aria-disabled": next ? null : "true" }, (next ? next.label : "End") + " →")));
-    var sel = h("select", { id: "dayjump", style: "width:100%;min-height:52px;font:inherit;margin:0 0 14px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)", "aria-label": "Jump to a day", onchange: function (e) { location.hash = "#/day/" + e.target.value; } },
+    var sel = h("select", { id: "dayjump", class: "dayjump", "aria-label": "Jump to a day", onchange: function (e) { location.hash = "#/day/" + e.target.value; } },
       DAYS.map(function (d) { return h("option", Object.assign({ value: d.iso }, d.iso === iso ? { selected: true } : {}), d.label); }));
     out.appendChild(sel);
 
@@ -304,9 +302,10 @@
     out.appendChild(chips);
     var vis = visibleUnits(ui.filter);
     out.appendChild(h("p", { class: "muted small", text: vis.length + " unit" + (vis.length === 1 ? "" : "s") + ". Tap one to open the player." }));
+    var unitGrid = h("div", { class: "item-grid" });
     vis.forEach(function (u) {
       var st = unitStatus(u.id);
-      out.appendChild(h("a", { class: "item", href: "#/play/u/" + u.id },
+      unitGrid.appendChild(h("a", { class: "item", href: "#/play/u/" + u.id },
         h("div", { class: "lead", text: u.id }),
         h("div", { class: "body" },
           h("div", { class: "t", text: u.title }),
@@ -314,21 +313,24 @@
           h("div", null, badge(u.type), badge(u.domain), u.gap ? badge("Gap: " + u.gap, "gap") : null, u.longSession ? badge("long session") : null,
             st.done ? badge("✓ done" + (st.score ? " " + st.score : ""), "ok") : (st.score ? badge("score " + st.score) : null)))));
     });
+    out.appendChild(unitGrid);
     return out;
   }
 
   function viewSchedule() {
     setActiveTab("schedule");
     var today = londonToday();
-    var out = h("div", null, h("h2", { text: "Schedule" }), h("p", { class: "muted small", text: "6 Dec 2026 to 2 Jan 2027. Until 24 Dec, weekdays are 30 minutes in short slots, with Thursday as the commute day, and weekends are about 3 hours in blocks. From 28 Dec to 1 Jan, while you are off work, days are up to 4 hours in 45 to 60 minute blocks, with 1 Jan kept lighter. Nothing is scheduled between 18:00 and 21:00. Tap a unit to open it." }));
+    var out = h("div", null, h("h2", { text: "Schedule" }), h("p", { class: "muted small", text: "6 to 30 Dec 2026. Nothing is scheduled between 18:00 and 21:00. Tap a unit to open it." }));
+    var sched = h("div", { class: "schedule-grid" });
     DAYS.forEach(function (d) {
       var card = h("div", { class: "card" }, h("h3", null, d.label, d.iso === today ? badge("Today", "ok") : null));
       if (d.note) card.appendChild(h("p", { class: "small", text: d.note }));
       if (d.items.length) d.items.forEach(function (it, i) { card.appendChild(itemRow(it, i, d, unitById(it.id), d.iso === today)); });
       else card.appendChild(h("p", { class: "muted small", text: d.note ? "No units." : "Rest." }));
       card.appendChild(h("a", { class: "btn", href: "#/day/" + d.iso }, "Open this day"));
-      out.appendChild(card);
+      sched.appendChild(card);
     });
+    out.appendChild(sched);
     return out;
   }
 
@@ -336,13 +338,14 @@
     setActiveTab("plan");
     var s = stats();
     var out = h("div", null, h("h2", { text: "Plan" }),
-      h("div", { class: "card" }, h("p", { text: "Uplearn attempts logged: " + s.attempts + " of 9 (units U01, U31, U32, U33 marked done). Practice access ends 12 Dec." })),
+      h("div", { class: "card" }, h("p", { text: "Uplearn attempts logged: " + s.attempts + " of 9 (units U01, U31, U32, U33 marked done). Practice access ends 12 Dec." })));
+    out.appendChild(h("div", { class: "plan-grid" },
       section("Plan at a glance", list(META.glance), true),
       section("How to use this", list(META.howTo)),
       section("Uplearn: nine attempts by 12 Dec", h("div", null, list(META.uplearnPlan), META.uplearnLinks.map(linkBtn))),
       section("If it does not go to plan", list(META.ifNotPlan)),
       section("Sources", h("div", null, META.sources.map(function (l) { return linkBtn({ title: l.title + " (" + l.site + ")", href: l.href }); }))),
-      section("Not verified", list(META.notVerified)));
+      section("Not verified", list(META.notVerified))));
     return out;
   }
 
@@ -399,7 +402,7 @@
     if (!ui.P || ui.P.ctxId !== ctx.id) ui.P = { ctxId: ctx.id, phase: "explain", q: 0, picked: null, correct: 0 };
     var P = ui.P;
     var item = ctx.items[ctx.pos], unit = unitById(item.id), rec = getRec(item.key) || {};
-    var out = h("div", null);
+    var out = h("div", { class: "play-main" });
     var where = ctx.kind === "day" ? ctx.day.label : (ui.filter + " units");
     out.appendChild(h("div", { class: "crumb" }, h("span", { text: where + " · unit " + (ctx.pos + 1) + " of " + ctx.items.length }), rec.done ? badge("✓ done", "ok") : null));
 
@@ -412,13 +415,13 @@
 
     out.appendChild(h("h2", { text: unit.id + " · " + unit.title }));
     var meta = h("div", { style: "margin-bottom:12px" }, badge(unit.type), badge(unit.domain),
-      unit.gap ? badge("Gap: " + unit.gap, "gap") : null, item.slot ? badge(item.slot) : null, item.optional ? badge("optional") : null, unit.longSession ? badge("long session") : badge((item.min || 15) + " min"));
+      unit.gap ? badge("Gap: " + unit.gap, "gap") : null, item.slot ? badge(item.slot) : null, item.optional ? badge("optional") : null, unit.longSession ? badge("long session") : badge("15 min"));
     out.appendChild(meta);
     if (item.note) out.appendChild(h("p", { class: "muted", text: item.note }));
 
     if (P.phase === "explain") {
       out.appendChild(h("p", { text: "Objective: " + unit.objective }));
-      if (unit.longSession) out.appendChild(h("div", { class: "card warn" }, "This is a long session, not a 15-minute unit. Do it in one unbroken block."));
+      if (unit.longSession) out.appendChild(h("div", { class: "card warn" }, "This is a long session, not a 15-minute unit."));
       if (unit.needsDesktop) out.appendChild(h("div", { class: "card warn" }, "This unit needs a bigger screen and a login."));
       if (unit.spoken) out.appendChild(h("div", { class: "card warn" }, "No writing needed. Speak the exercise out loud, or do it in your head."));
       out.appendChild(h("div", { class: "card" }, list(unit.explain)));
@@ -490,7 +493,20 @@
         h("button", { class: "btn", type: "button", onclick: function () { P.phase = "explain"; P.picked = null; rerender(); } }, "← Back"),
         h("button", { class: "btn", type: "button", onclick: function () { P.phase = "quiz"; P.q = 0; P.picked = null; P.correct = 0; rerender(); } }, "Retry")));
     }
-    return out;
+    var aside = h("aside", { class: "play-aside", "aria-label": "Units in this session" },
+      h("h3", { text: ctx.kind === "day" ? ctx.day.label : "Units" }));
+    ctx.items.forEach(function (it, i) {
+      var u = unitById(it.id);
+      var r = getRec(it.key);
+      var a = h("a", { class: "item" + (i === ctx.pos ? " current" : ""), href: playHash(ctx, i) },
+        h("div", { class: "lead", text: it.slot || it.id }),
+        h("div", { class: "body" },
+          h("div", { class: "t", text: it.id + " · " + u.title }),
+          r && r.done ? badge("✓ done" + (r.total ? " " + r.correct + "/" + r.total : ""), "ok") : null));
+      if (i === ctx.pos) a.setAttribute("aria-current", "page");
+      aside.appendChild(a);
+    });
+    return h("div", { class: "play-layout" }, out, aside);
   }
 
   /* ---------- router ---------- */
