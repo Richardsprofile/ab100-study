@@ -4,6 +4,7 @@ A small, offline-capable study app for the Microsoft AB-100 exam: 35 byte-sized 
 
 - Static site, no backend. Open `index.html` or serve the folder with any static server.
 - Installable PWA (manifest, icons, service worker). Works offline after the first load.
+- Responsive layout: single column on phones, two-column grids from about 600px, side navigation and a 1100px shell from 1024px.
 - Progress is stored in the browser's `localStorage` (key `ab100-study:v1`). Use the **Backup** tab to copy a code or download JSON, and to import it on another device.
 - Content lives in `data.js` (`window.AB100_DATA`). The check questions are study aids, not real exam questions.
 - Icons are stored as base64 text in `icons-src/` and decoded by the Pages workflow at deploy time.
