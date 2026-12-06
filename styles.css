@@ -12,8 +12,10 @@
   --fs-h3:clamp(1.02rem, 0.4vw + 0.95rem, 1.25rem);
   --fs-score:clamp(2rem, 3vw + 1.2rem, 3.25rem);
   --fs-stat:clamp(1.2rem, 1vw + 1rem, 1.7rem);
-  --content-max:1100px;
+  --content-max:1680px;
   --read:42rem;
+  --gutter:clamp(12px, 2.5vw, 40px);
+  --grid-min:300px;
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#0f1420;--card:#181f31;--ink:#eef1f8;--muted:#a3adc4;--line:#2b3550;
@@ -113,34 +115,33 @@ details.card summary{font-weight:700;cursor:pointer;min-height:var(--tap);displa
 .tabs a[aria-current="page"]{color:var(--accent);font-weight:700}
 .tabs a span{font-size:clamp(16px, 4vw, 20px)}
 
-/* Tablets: two-column unit and schedule grids; player stays a comfortable reading width. */
+/* Tablets: two-column grids; player stays a comfortable reading width. */
 @media (min-width:600px){
-  .item-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
-  .schedule-grid,.plan-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .item-grid,.schedule-grid,.plan-grid{grid-template-columns:repeat(auto-fit, minmax(min(100%, var(--grid-min)), 1fr))}
   .play-main{margin-inline:auto}
   .stats{gap:14px}
   .item .lead{max-width:8.5rem}
 }
 
-/* Desktops: side nav, ~1100px shell, unit list beside the player, multi-column grids. */
+/* Desktops: fluid shell up to ~1680px, side nav, auto-fill grids, player fills the main area. */
 @media (min-width:1024px){
   body{padding-bottom:0;overflow:hidden;height:100%}
   html{height:100%}
-  .app{max-width:var(--content-max);margin:0 auto;height:100dvh;height:100svh;overflow:hidden;
+  .app{width:min(calc(100% - 2 * var(--gutter)), var(--content-max));max-width:var(--content-max);margin:0 auto;
+    height:100dvh;height:100svh;overflow:hidden;
     grid-template-columns:13.5rem minmax(0, 1fr);grid-template-rows:auto 1fr;
     grid-template-areas:"top top" "nav main"}
   .top{position:relative;z-index:4}
-  main{overflow:auto;padding:24px 28px 32px}
-  .play-main{margin-inline:0;max-width:var(--read)}
-  .play-layout{display:grid;grid-template-columns:minmax(0, 1fr) minmax(16rem, 20rem);gap:24px;align-items:start}
+  main{overflow:auto;padding:clamp(20px, 2vw, 32px) clamp(20px, 2.2vw, 36px) 32px;max-width:none;width:100%}
+  .play-layout{display:grid;grid-template-columns:minmax(0, 1fr) minmax(18rem, 28%);gap:clamp(16px, 2vw, 32px);align-items:start;width:100%}
+  .play-main{margin-inline:0;max-width:none;width:100%}
+  .play-main > p, .play-main > h2, .play-main > h3, .play-main > .card, .play-main > .feedback, .play-main > [role="group"], .play-main > .crumb, .play-main > .btn, .play-main > .row{max-width:var(--read)}
   .play-aside{display:block;position:sticky;top:0;max-height:calc(100dvh - 5.5rem);overflow:auto;background:var(--card);border:1px solid var(--line);
-    border-radius:var(--radius);padding:14px}
+    border-radius:var(--radius);padding:14px;width:100%}
   .play-aside h3{margin-bottom:10px}
   .play-aside .item{margin:0 0 8px}
   .play-aside .item:last-child{margin-bottom:0}
-  .item-grid{grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px}
-  .schedule-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
-  .plan-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .item-grid,.schedule-grid,.plan-grid{grid-template-columns:repeat(auto-fit, minmax(min(100%, var(--grid-min)), 1fr));gap:12px}
   .tabs{position:sticky;top:0;left:auto;right:auto;bottom:auto;align-self:stretch;height:auto;max-height:none;
     flex-direction:column;justify-content:flex-start;gap:6px;border-top:none;border-right:1px solid var(--line);
     padding:16px 12px 24px;background:var(--bg)}
@@ -149,10 +150,6 @@ details.card summary{font-weight:700;cursor:pointer;min-height:var(--tap);displa
   .tabs a[aria-current="page"]{background:var(--card);box-shadow:inset 3px 0 0 var(--accent)}
   .tabs a span{font-size:1.15rem}
   .pill{max-width:none}
-}
-
-@media (min-width:1280px){
-  .item-grid{grid-template-columns:repeat(3, minmax(0, 1fr))}
 }
 
 /* Short landscape phones: compact chrome, keep thumb-sized targets, no side-nav switch. */
