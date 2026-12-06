@@ -6,7 +6,7 @@
   var KEY = "ab100-study:v1";
   var CODE_PREFIX = "AB100v1:";
   var LETTERS = ["A", "B", "C", "D", "E"];
-  var FILTERS = ["All", "Gaps", "Plan", "Design", "Deploy", "Tests"];
+  var FILTERS = ["All", "Gaps", "Plan", "Design", "Deploy", "Tests", "Checks"];
 
   var main = document.getElementById("main");
   var saveBtn = document.getElementById("savestate");
@@ -72,6 +72,9 @@
     if (Number.isInteger(r.correct) && Number.isInteger(r.total) && r.total > 0 && r.correct >= 0 && r.correct <= r.total) { out.correct = r.correct; out.total = r.total; }
     if (typeof r.readiness === "string") out.readiness = r.readiness.slice(0, 40);
     if (typeof r.note === "string") out.note = r.note.slice(0, 4000);
+    if (Number.isFinite(r.at) && r.at > 0) out.at = r.at;
+    if (Number.isInteger(r.n) && r.n > 0 && r.n < 1000) out.n = r.n;
+    if (Array.isArray(r.missed)) out.missed = r.missed.filter(function (t) { return typeof t === "string"; }).slice(0, 12).map(function (t) { return t.slice(0, 80); });
     return out;
   }
   function sanitizeStore(o) {
@@ -90,9 +93,25 @@
     if (!storageOK) return;
     try {
       var raw = localStorage.getItem(KEY);
-      if (raw) { var s = sanitizeStore(JSON.parse(raw)); if (s) store = s; }
+      if (raw) { var s = sanitizeStore(JSON.parse(raw)); if (s) { store = s; if (migrateStore(store)) persist(); } }
       var lm = localStorage.getItem(KEY + ":lastSaved"); if (lm) lastSaved = Number(lm) || null;
     } catch (e) { /* keep empty store */ }
+  }
+  /* v6 migration: the schedule changed on 6 Dec 2026. A record is bound to a day slot (ID@date#index). When the old slot no
+     longer holds that unit, move the record to the same unit's slot on the same day if there is one. Nothing is ever deleted,
+     so unit-level progress, scores and notes are kept either way. */
+  function migrateStore(st) {
+    var moved = 0;
+    Object.keys(st.records).forEach(function (k) {
+      var m = /^([A-Z]\d+)@(\d{4}-\d{2}-\d{2})#(\d+)$/.exec(k); if (!m) return;
+      var day = dayByIso(m[2]), idx = parseInt(m[3], 10);
+      if (!day || (day.items[idx] && day.items[idx].id === m[1])) return;
+      for (var i = 0; i < day.items.length; i++) {
+        var nk = slotKey(day.iso, i, day.items[i].id);
+        if (day.items[i].id === m[1] && !st.records[nk]) { st.records[nk] = st.records[k]; delete st.records[k]; moved++; return; }
+      }
+    });
+    return moved;
   }
   function persist() {
     store.updated = Date.now();
@@ -120,6 +139,8 @@
     store.records[key] = r;
     return persist();
   }
+  function isCheck(u) { return !!u && u.type === "Check"; }
+  function checkUnits() { return UNITS.filter(isCheck); }
   function stats() {
     var doneSet = {}, latest = {};
     Object.keys(store.records).forEach(function (k) {
@@ -134,16 +155,25 @@
       var r = store.records[k];
       if (r.done && ["U01", "U31", "U32", "U33"].indexOf(r.unit) >= 0) attempts++;
     });
-    return { done: Object.keys(doneSet).length, total: UNITS.length, doneSet: doneSet, avg: ids.length ? Math.round(100 * sum / ids.length) : null, quizzed: ids.length, attempts: attempts };
+    var learning = UNITS.filter(function (u) { return !isCheck(u); });
+    var learningDone = learning.filter(function (u) { return doneSet[u.id]; }).length;
+    var checks = checkUnits();
+    var checksDone = checks.filter(function (u) { return doneSet[u.id]; }).length;
+    return { done: learningDone, total: learning.length, doneSet: doneSet, avg: ids.length ? Math.round(100 * sum / ids.length) : null, quizzed: ids.length, attempts: attempts, checksDone: checksDone, checksTotal: checks.length };
   }
   function unitStatus(id) {
-    var done = false, best = null;
+    var done = false, best = null, attempts = 0;
     Object.keys(store.records).forEach(function (k) {
       var r = store.records[k]; if (r.unit !== id) return;
       if (r.done) done = true;
-      if (r.total && (!best || r.ts > best.ts)) best = r;
+      attempts += r.n || 0;
+      if (r.total && (!best || (r.at || r.ts) > (best.at || best.ts))) best = r;
     });
-    return { done: done, score: best ? best.correct + "/" + best.total : null };
+    return { done: done, score: best ? best.correct + "/" + best.total : null, at: best ? (best.at || best.ts) : 0, missed: best && best.missed ? best.missed : [], attempts: attempts, rec: best };
+  }
+  function fmtDay(ts) {
+    try { return new Date(ts).toLocaleDateString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short" }); }
+    catch (e) { return new Date(ts).toISOString().slice(0, 10); }
   }
 
   /* ---------- backup ---------- */
@@ -168,6 +198,7 @@
       var mine = store.records[k], theirs = s.records[k];
       if (!mine || theirs.ts > mine.ts) { store.records[k] = theirs; n++; }
     });
+    migrateStore(store);
     persist();
     return n;
   }
@@ -180,7 +211,7 @@
   }
 
   /* ---------- player state ---------- */
-  var ui = { filter: "All", day: null, P: null };
+  var ui = { filter: "All", checkState: "all", day: null, P: null };
   function ctxFor(route) {
     // route: ["play", iso, idx] or ["play", "u", id]
     if (route[1] === "u") {
@@ -195,7 +226,11 @@
     return { kind: "day", day: day, items: day.items.map(function (it, i) { return { id: it.id, key: slotKey(day.iso, i, it.id), slot: it.slot, note: it.note, optional: it.optional, min: it.min }; }), pos: idx, id: day.iso + "#" + idx };
   }
   function visibleUnits(f) {
-    return UNITS.filter(function (u) { return f === "All" || (f === "Gaps" && !!u.gap) || (f === "Tests" && u.domain === "All") || u.domain === f; });
+    return UNITS.filter(function (u) {
+      if (f === "Checks") return isCheck(u);
+      if (isCheck(u)) return f === "All";
+      return f === "All" || (f === "Gaps" && !!u.gap) || (f === "Tests" && u.domain === "All") || u.domain === f;
+    });
   }
   function playHash(ctx, pos) {
     var it = ctx.items[pos];
@@ -213,6 +248,10 @@
   function badge(t, cls) { return h("span", { class: "badge" + (cls ? " " + cls : ""), text: t }); }
   function section(summary, body, open) { return h("details", Object.assign({ class: "card" }, open ? { open: true } : {}), h("summary", { text: summary }), body); }
 
+  function checkBadge(id) {
+    var st = unitStatus(id);
+    return st.done || st.score ? badge("✓ done" + (st.score ? " " + st.score : "") + (st.at ? " · " + fmtDay(st.at) : ""), "ok") : badge("not done yet");
+  }
   function itemRow(it, idx, day, unit, isToday) {
     var st = unitStatus(it.id);
     var rec = getRec(slotKey(day.iso, idx, it.id));
@@ -224,7 +263,7 @@
         it.note ? h("div", { class: "d", text: it.note }) : null,
         h("div", null,
           badge(unit.type), it.optional ? badge("optional") : null, unit.longSession ? badge("long session") : badge((it.min || 15) + " min"),
-          unit.gap ? badge("Gap: " + unit.gap, "gap") : null,
+          unit.gap ? badge("Gap: " + unit.gap, "gap") : null, isCheck(unit) ? badge(unit.area + " check") : null,
           done ? badge("✓ done" + (rec.total ? " " + rec.correct + "/" + rec.total : ""), "ok") : (st.done ? badge("done elsewhere", "ok") : null))));
     return a;
   }
@@ -251,6 +290,8 @@
         h("div", { class: "stat" }, h("b", { text: dteText }), h("span", { text: dte > 0 ? "days to " + examShort() : examShort() + " exam" }))),
       h("div", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct), "aria-label": "Units done" }, h("i", { style: "width:" + pct + "%" })));
 
+    out.appendChild(h("p", { class: "muted small" }, "Area checks: " + s.checksDone + " of " + s.checksTotal + " done. ",
+      h("a", { href: "#/units", onclick: function () { ui.filter = "Checks"; ui.checkState = "all"; } }, "See which are done")));
     if (day.note) out.appendChild(h("div", { class: "card" }, h("p", { text: day.note })));
 
     if (day.items.length) {
@@ -305,7 +346,16 @@
     }));
     out.appendChild(chips);
     var vis = visibleUnits(ui.filter);
-    out.appendChild(h("p", { class: "muted small", text: vis.length + " unit" + (vis.length === 1 ? "" : "s") + ". Tap one to open the player." }));
+    if (ui.filter === "Checks") {
+      var cs = stats();
+      out.appendChild(h("p", { class: "muted small", text: META.checksIntro + " " + cs.checksDone + " of " + cs.checksTotal + " done." }));
+      var states = [["all", "All checks"], ["todo", "Not done (" + (cs.checksTotal - cs.checksDone) + ")"], ["done", "Done (" + cs.checksDone + ")"]];
+      out.appendChild(h("div", { class: "chips", role: "group", "aria-label": "Filter checks by status" }, states.map(function (x) {
+        return h("button", { class: "chip", type: "button", "data-state": x[0], "aria-pressed": ui.checkState === x[0] ? "true" : "false", onclick: function () { ui.checkState = x[0]; render(); } }, x[1]);
+      })));
+      vis = vis.filter(function (u) { var d = unitStatus(u.id).done; return ui.checkState === "all" || (ui.checkState === "done" ? d : !d); });
+    }
+    out.appendChild(h("p", { class: "muted small", text: vis.length + " " + (ui.filter === "Checks" ? "check" : "unit") + (vis.length === 1 ? "" : "s") + ". Tap one to open the player." }));
     var unitGrid = h("div", { class: "item-grid" });
     vis.forEach(function (u) {
       var st = unitStatus(u.id);
@@ -314,8 +364,10 @@
         h("div", { class: "body" },
           h("div", { class: "t", text: u.title }),
           h("div", { class: "d", text: u.objective }),
-          h("div", null, badge(u.type), badge(u.domain), u.gap ? badge("Gap: " + u.gap, "gap") : null, u.longSession ? badge("long session") : null,
-            st.done ? badge("✓ done" + (st.score ? " " + st.score : ""), "ok") : (st.score ? badge("score " + st.score) : null)))));
+          isCheck(u) && st.missed.length ? h("div", { class: "d", text: "Missed last time: " + st.missed.join("; ") }) : null,
+          h("div", null, badge(u.type), badge(isCheck(u) ? u.area : u.domain), u.gap ? badge("Gap: " + u.gap, "gap") : null, u.longSession ? badge("long session") : null,
+            isCheck(u) ? checkBadge(u.id) : (st.done ? badge("✓ done" + (st.score ? " " + st.score : ""), "ok") : (st.score ? badge("score " + st.score) : null)),
+            isCheck(u) && st.attempts > 1 ? badge(st.attempts + " attempts") : null))));
     });
     out.appendChild(unitGrid);
     return out;
@@ -324,7 +376,7 @@
   function viewSchedule() {
     setActiveTab("schedule");
     var today = londonToday();
-    var out = h("div", null, h("h2", { text: "Schedule" }), h("p", { class: "muted small", text: "6 Dec 2026 to 2 Jan 2027. Until 24 Dec, weekdays are 30 minutes in short slots, with Thursday as the commute day, and weekends are about 3 hours in blocks. From 28 Dec to 1 Jan, while you are off work, days are up to 4 hours in 45 to 60 minute blocks, with 1 Jan kept lighter. Nothing is scheduled between 18:00 and 21:00. Tap a unit to open it." }));
+    var out = h("div", null, h("h2", { text: "Schedule" }), h("p", { class: "muted small", text: META.scheduleIntro }));
     var sched = h("div", { class: "schedule-grid" });
     DAYS.forEach(function (d) {
       var card = h("div", { class: "card" }, h("h3", null, d.label, d.iso === today ? badge("Today", "ok") : null));
@@ -342,11 +394,12 @@
     setActiveTab("plan");
     var s = stats();
     var out = h("div", null, h("h2", { text: "Plan" }),
-      h("div", { class: "card" }, h("p", { text: "Uplearn attempts logged: " + s.attempts + " of 9 (units U01, U31, U32, U33 marked done). Practice access ends 12 Dec." })));
+      h("div", { class: "card" }, h("p", { text: "Uplearn is optional now. Attempts logged: " + s.attempts + " of 9 (units U01, U31, U32, U33 marked done). Practice access ends 12 Dec." })),
+      h("div", { class: "card" }, h("p", { text: "Area checks done: " + s.checksDone + " of " + s.checksTotal + "." }), h("a", { class: "btn", href: "#/units", onclick: function () { ui.filter = "Checks"; ui.checkState = "all"; } }, "Open the checks")));
     out.appendChild(h("div", { class: "plan-grid" },
       section("Plan at a glance", list(META.glance), true),
       section("How to use this", list(META.howTo)),
-      section("Uplearn: nine attempts by 12 Dec", h("div", null, list(META.uplearnPlan), META.uplearnLinks.map(linkBtn))),
+      section("Uplearn (optional, until 12 Dec)", h("div", null, list(META.uplearnPlan), META.uplearnLinks.map(linkBtn))),
       section("If it does not go to plan", list(META.ifNotPlan)),
       section("Sources", h("div", null, META.sources.map(function (l) { return linkBtn({ title: l.title + " (" + l.site + ")", href: l.href }); }))),
       section("Not verified", list(META.notVerified))));
@@ -403,9 +456,9 @@
     var ctx = ctxFor(route);
     if (!ctx) { location.replace("#/"); return h("div"); }
     setActiveTab(ctx.kind === "day" ? "today" : "units");
-    if (!ui.P || ui.P.ctxId !== ctx.id) ui.P = { ctxId: ctx.id, phase: "explain", q: 0, picked: null, correct: 0 };
+    if (!ui.P || ui.P.ctxId !== ctx.id) ui.P = { ctxId: ctx.id, phase: "explain", q: 0, picked: null, correct: 0, missed: [] };
     var P = ui.P;
-    var item = ctx.items[ctx.pos], unit = unitById(item.id), rec = getRec(item.key) || {};
+    var item = ctx.items[ctx.pos], unit = unitById(item.id), rec = getRec(item.key) || {}, check = isCheck(unit);
     var out = h("div", { class: "play-main" });
     var where = ctx.kind === "day" ? ctx.day.label : (ui.filter + " units");
     out.appendChild(h("div", { class: "crumb" }, h("span", { text: where + " · unit " + (ctx.pos + 1) + " of " + ctx.items.length }), rec.done ? badge("✓ done", "ok") : null));
@@ -415,7 +468,7 @@
     function rerender(focusSel) { render(focusSel); }
     function nextUnit() { if (ctx.pos + 1 < ctx.items.length) goPos(ctx.pos + 1); else exit(); }
     function prevUnit() { if (ctx.pos > 0) goPos(ctx.pos - 1); else exit(); }
-    function toggleDone() { updateRec(item.key, unit.id, { done: !rec.done }); rerender(); }
+    function toggleDone() { var cur = getRec(item.key) || {}; updateRec(item.key, unit.id, { done: !cur.done }); rerender(); }
 
     out.appendChild(h("h2", { text: unit.id + " · " + unit.title }));
     var meta = h("div", { style: "margin-bottom:12px" }, badge(unit.type), badge(unit.domain),
@@ -430,7 +483,7 @@
       if (unit.spoken) out.appendChild(h("div", { class: "card warn" }, "No writing needed. Speak the exercise out loud, or do it in your head."));
       out.appendChild(h("div", { class: "card" }, list(unit.explain)));
       out.appendChild(h("p", { class: "small" }, h("b", { text: "Study guide skill: " }), unit.skill));
-      out.appendChild(h("p", { class: "small" }, h("b", { text: "Uplearn: " }), unit.uplearn));
+      if (!check) out.appendChild(h("p", { class: "small" }, h("b", { text: "Uplearn: " }), unit.uplearn));
       unit.links.forEach(function (l) { out.appendChild(linkBtn(l)); });
       if (isLogUnit(unit)) {
         var ms = unit.id === "U34";
@@ -447,8 +500,11 @@
           h("label", { class: "f", for: "note", text: "Weak topics and notes" }), nt, status));
       }
       if (unit.qa.length) {
-        out.appendChild(h("button", { class: "btn primary big", type: "button", onclick: function () { P.phase = "quiz"; P.q = 0; P.picked = null; P.correct = 0; rerender(); } }, "Start questions ▶"));
-        if (rec.total) out.appendChild(h("p", { class: "muted small", text: "Earlier result on this device: " + rec.correct + "/" + rec.total }));
+        var ust = unitStatus(unit.id);
+        out.appendChild(h("button", { class: "btn primary big", id: "startq", type: "button", onclick: function () { P.phase = "quiz"; P.q = 0; P.picked = null; P.correct = 0; P.missed = []; rerender(); } }, check ? (ust.score ? "Retake the check ▶" : "Start the check ▶") : "Start questions ▶"));
+        if (check && ust.score) {
+          out.appendChild(h("p", { class: "muted small", text: "Last result on this device: " + ust.score + (ust.at ? ", " + fmtDay(ust.at) : "") + (ust.attempts > 1 ? " (" + ust.attempts + " attempts)" : "") + "." + (ust.missed.length ? " Missed: " + ust.missed.join("; ") + "." : "") }));
+        } else if (rec.total) out.appendChild(h("p", { class: "muted small", text: "Earlier result on this device: " + rec.correct + "/" + rec.total }));
       } else {
         out.appendChild(h("button", { class: "btn primary big", type: "button", onclick: toggleDone }, rec.done ? "✓ Done (tap to undo)" : "Mark done"));
       }
@@ -470,6 +526,7 @@
         group.appendChild(h("button", { class: cls, type: "button", disabled: P.picked !== null, "data-opt": String(i), onclick: function () {
           if (P.picked !== null) return;
           P.picked = i; if (i === qa.answer) P.correct++;
+          else if (qa.topic && P.missed.indexOf(qa.topic) < 0) P.missed.push(qa.topic);
           rerender(".feedback");
         } }, h("span", { class: "k", text: LETTERS[i] + "." }), h("span", null, opt + mark)));
       });
@@ -478,9 +535,15 @@
         var right = P.picked === qa.answer;
         out.appendChild(h("div", { class: "feedback " + (right ? "right" : "wrong"), tabindex: "-1", role: "status" },
           (right ? "Correct. " : "Not quite. The answer is " + LETTERS[qa.answer] + ". ") + qa.why));
+        if (qa.link) out.appendChild(h("a", { class: "btn", href: qa.link, target: "_blank", rel: "noopener noreferrer" }, "Read on Microsoft Learn ↗"));
         out.appendChild(h("button", { class: "btn primary big", type: "button", onclick: function () {
           if (P.q + 1 < unit.qa.length) { P.q++; P.picked = null; rerender(); }
-          else { P.phase = "score"; updateRec(item.key, unit.id, { correct: P.correct, total: unit.qa.length }); rerender(); }
+          else {
+            P.phase = "score";
+            var patch = { correct: P.correct, total: unit.qa.length };
+            if (check) { patch.done = true; patch.at = Date.now(); patch.missed = P.missed.slice(0, 12); patch.n = (rec.n || 0) + 1; }
+            updateRec(item.key, unit.id, patch); rerender();
+          }
         } }, P.q + 1 < unit.qa.length ? "Next question ▶" : "See score ▶"));
       }
       out.appendChild(h("button", { class: "btn", type: "button", onclick: function () {
@@ -488,14 +551,27 @@
         rerender();
       } }, "← Back"));
     } else if (P.phase === "score") {
+      var saved = getRec(item.key) || {};
       out.appendChild(h("div", { class: "card" },
         h("div", { class: "score", text: P.correct + "/" + unit.qa.length }),
+        check && saved.at ? h("p", { class: "small", style: "text-align:center", text: "Check marked done. Score and date saved: " + fmtDay(saved.at) + ", " + fmtTime(saved.at).split(", ").pop() + "." }) : null,
         h("p", { text: storageOK && !saveError ? "Saved on this device." : "Not saved: this browser is blocking storage. Use Backup." , style: "text-align:center" })));
-      out.appendChild(h("button", { class: "btn primary big", type: "button", onclick: toggleDone }, rec.done ? "✓ Done (tap to undo)" : "Mark done"));
+      if (check) {
+        if (P.missed.length) {
+          out.appendChild(h("div", { class: "card", id: "missed" }, h("h3", { text: "Topics to review (" + P.missed.length + ")" }),
+            h("ul", { class: "list" }, P.missed.map(function (t) {
+              var q = null; unit.qa.forEach(function (x) { if (x.topic === t) q = x; });
+              return h("li", null, q && q.link ? h("a", { href: q.link, target: "_blank", rel: "noopener noreferrer" }, t + " ↗") : t);
+            }))));
+        } else {
+          out.appendChild(h("div", { class: "card ok", id: "missed" }, h("p", { text: "No missed topics. Nice work." })));
+        }
+      }
+      out.appendChild(h("button", { class: "btn primary big", type: "button", onclick: toggleDone }, (saved.done ? "✓ Done (tap to undo)" : "Mark done")));
       out.appendChild(h("button", { class: "btn", type: "button", onclick: nextUnit }, ctx.pos + 1 < ctx.items.length ? "Next unit →" : "Finish →"));
       out.appendChild(h("div", { class: "row" },
         h("button", { class: "btn", type: "button", onclick: function () { P.phase = "explain"; P.picked = null; rerender(); } }, "← Back"),
-        h("button", { class: "btn", type: "button", onclick: function () { P.phase = "quiz"; P.q = 0; P.picked = null; P.correct = 0; rerender(); } }, "Retry")));
+        h("button", { class: "btn", type: "button", onclick: function () { P.phase = "quiz"; P.q = 0; P.picked = null; P.correct = 0; P.missed = []; rerender(); } }, check ? "Retake" : "Retry")));
     }
     var aside = h("aside", { class: "play-aside", "aria-label": "Units in this session" },
       h("h3", { text: ctx.kind === "day" ? ctx.day.label : "Units" }));

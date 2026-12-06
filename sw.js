@@ -1,5 +1,5 @@
 /* Service worker: network-first for HTML/CSS/JS so layout updates are not stuck behind a stale cache. Bump VERSION on each release. */
-const VERSION = "ab100-study-sw-v5";
+const VERSION = "ab100-study-sw-v6";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "data.js", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
 
